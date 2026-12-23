@@ -213,6 +213,9 @@ const initLTI = async (opts: LTIConfig) => {
             });
             if (app) {
               appId = app.id;
+
+              // Remember the app id so later self-launches skip the API
+              await appIdStore.set(`${canvasHost}/${courseId}`, { appId });
               break;
             }
           }
